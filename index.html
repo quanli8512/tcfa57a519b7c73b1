@@ -21,7 +21,7 @@ body{margin:0;background:#16131f;color:#f1edf7;font:16px/1.5 -apple-system,Blink
 <div id="app"></div>
 <script>
 (()=>{
-const D={"v": "9a0cbe6e8f", "f": "d.9a0cbe6e8f-1d90b8.bin", "salt": "tt06fWVGIgkdAxlU9gVJQQ==", "it": 1000000, "w": ["yUWgORxfLpPP9UrO/r4xATajlbwqPFUlluEG24JimNZLK0YRroder2MSjAsC1Q4vwN/h4r8SBC8+/KCr//UZi8nSZ5G+lv22Wl4bb+gGsjoDbJ6jl6hHbKApyx40d4ols8e8FkrqjvwkTUTTyCbmi0Ws1oJQg3fdl7WZm7DepL0="], "six": false}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const D={"v": "3e19f4bb7f", "f": "d.3e19f4bb7f-0ff96c.bin", "open": true}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 /* 金鑰存 IndexedDB，設成不可匯出，頁面程式也讀不到內容 */
 const db=()=>new Promise((r,j)=>{const q=indexedDB.open('trip',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error);});
 const kv=async(m,fn)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('k',m),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();r(q.result);};t.onerror=()=>{d.close();j(t.error);};});};
@@ -36,15 +36,17 @@ async function master(kek){for(const w of D.w){const m=await open_(kek,b(w));if(
 const body=fetch(D.f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}); body.catch(()=>{});
 async function start(mk){
   let x; try{x=new Uint8Array(await body);}catch(e){throw new Error('內容下載失敗，請重新整理');}
-  const z=await open_(mk,x); if(!z)throw new Error('內容版本不符，請重新整理');
+  const z=mk?await open_(mk,x):x; if(!z)throw new Error('內容版本不符，請重新整理');
   const j=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   const st=document.createElement('style');st.textContent=j.css;document.head.append(st);
   $('lk').remove();
-  window.TP={data:j.data,trips:j.trips,config:j.config,version:D.v,lock:async()=>{await forget();location.reload();}};
+  window.TP={data:j.data,trips:j.trips,config:j.config,version:D.v,lock:D.open?null:async()=>{await forget();location.reload();}};
   const s=document.createElement('script');s.textContent=j.js;document.body.append(s);
 }
-const show=t=>{$('lk').hidden=false;$('m').textContent=t||'';$('p').focus();};
+const show=t=>{if(D.open){$('app').textContent=t||'無法開啟，請重新整理';return;}$('lk').hidden=false;$('m').textContent=t||'';$('p').focus();};
 (async()=>{
+  /* 不設網站密碼的版本：直接開 */
+  if(D.open){try{await start(null);}catch(e){show(e.message);}return;}
   try{
     const r=await kv('readonly',s=>s.get('kek'));
     if(r&&(r.keep||sessionStorage.getItem('trip-on'))){const mk=await master(r.k);if(mk){await start(mk);return;}}
