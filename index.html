@@ -21,7 +21,7 @@ body{margin:0;background:#16131f;color:#f1edf7;font:16px/1.5 -apple-system,Blink
 <div id="app"></div>
 <script>
 (()=>{
-const D={"v": "05396d74a8", "f": "d.05396d74a8-7341bf.bin", "salt": "tt06fWVGIgkdAxlU9gVJQQ==", "it": 1000000, "w": ["chIxZmOwcj/egpMKNhSN1p2Tj2Ty1/sEITBFlr9e41tab0n2prc+G2s+WYHhNv9Jxen3lX9Mp2nQl1KSAzlwziBUjReihJ+mhrDusW8ZVcequgwvxvMZPeasDL95NStHbuO6tmPA6wYQKDgv5tfx6yo5ys5PwVGPunK3SuNw4/I="], "six": false}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const D={"v": "9a0cbe6e8f", "f": "d.9a0cbe6e8f-1d90b8.bin", "salt": "tt06fWVGIgkdAxlU9gVJQQ==", "it": 1000000, "w": ["yUWgORxfLpPP9UrO/r4xATajlbwqPFUlluEG24JimNZLK0YRroder2MSjAsC1Q4vwN/h4r8SBC8+/KCr//UZi8nSZ5G+lv22Wl4bb+gGsjoDbJ6jl6hHbKApyx40d4ols8e8FkrqjvwkTUTTyCbmi0Ws1oJQg3fdl7WZm7DepL0="], "six": false}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 /* 金鑰存 IndexedDB，設成不可匯出，頁面程式也讀不到內容 */
 const db=()=>new Promise((r,j)=>{const q=indexedDB.open('trip',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error);});
 const kv=async(m,fn)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('k',m),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();r(q.result);};t.onerror=()=>{d.close();j(t.error);};});};
