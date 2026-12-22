@@ -2,50 +2,67 @@
 <html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
-<title>🔒</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'self' data: ; frame-src https://maps.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<title>旅遊計劃</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1720;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
-form{background:#1b2836;border:1px solid #2a3a4c;border-radius:14px;padding:24px;width:min(320px,86vw);text-align:center}
-input{width:100%;box-sizing:border-box;font-size:18px;padding:10px;margin:14px 0 10px;border-radius:10px;border:1px solid #2a3a4c;background:#0f1720;color:#e6edf3;text-align:center}
-button{width:100%;font-size:16px;padding:10px;border:0;border-radius:10px;background:#7cc4ff;color:#0b1520;font-weight:700}
-#m{min-height:20px;font-size:14px;color:#ff9b9b;margin-top:10px}
+body{margin:0;background:#16131f;color:#f1edf7;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+#lk{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+#lk[hidden]{display:none}
+#lk form{display:grid;gap:12px;width:min(320px,86vw)}
+#lk input[type=password]{font-size:18px;padding:11px;border-radius:10px;border:1px solid #3a3350;background:#231e33;color:inherit;text-align:center;box-sizing:border-box;width:100%}
+#lk button{font:inherit;font-weight:700;padding:11px;border:0;border-radius:10px;background:#f7a8c8;color:#2a1520;cursor:pointer}
+#lk button:disabled{opacity:.6}
+#lk label.r{display:flex;gap:8px;align-items:center;min-height:40px}
+#lk label.r input{width:20px;height:20px;accent-color:#f7a8c8}
+#m{margin:0;min-height:24px;color:#ff9b9b;text-align:center}
 </style></head><body>
-<form id="f"><div>🔒 請輸入 6 位數密碼</div><input id="p" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" autofocus><div id="m"></div></form>
+<div id="lk" hidden><form id="f"><label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" required>
+<label class="r"><input id="rm" type="checkbox" checked>記住這台裝置</label><button id="b">進入</button><p id="m" role="alert"></p></form></div>
+<div id="app"></div>
 <script>
-const D={"salt": "tt06fWVGIgkdAxlU9gVJQQ==", "it": 600000, "w": [{"iv": "Tfjmez+9GTG8OX053AkTAQ==", "ct": "GUfM/wKOIUmParmGH475Uhxf1xWnkIpy1ZZY/0BNtXNmgqAKbME0dyp/UvvemvLsdcA/TVg57ijfvjLGDNHefEIyUQCJ8+aa3ViGMBtly1Q=", "tag": "fV5RCFXEMcU0lQOkWsr78gv82ohTrquf7oYzvCV/B6E="}, {"iv": "g7DRy1vs8BEEao+HQezMDw==", "ct": "8NjKRvV78DWErCxG7zz/Eu2MTfwTBz9WIWBL4/DwYSPATfagqmNTNuDQVMsgo72BtN3TKleC7bxpN9bXDbnY44jjrFha9YFqoZKc/9Vi7dc=", "tag": "9EH0VYGN9gBHEIm/N6IbSngQeFJpZ+7iPf/a7GObvBw="}], "iv": "6bJt4asCd6ZRfG5E6DEOLQ==", "ct": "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", "tag": "ZSVxg/bsUzU7YACxi7on9L/3+xBHN3K3qwPjcib/fBU="}, b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), K='trip-mk';
-async function aesHmac(bits,iv,ct,tag){   // bits 前 32 bytes＝AES、後 32 bytes＝HMAC；驗證失敗回 null
-  const msg=new Uint8Array(iv.length+ct.length); msg.set(iv); msg.set(ct,iv.length);
-  const hk=await crypto.subtle.importKey('raw',bits.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']);
-  if(!await crypto.subtle.verify('HMAC',hk,tag,msg)) return null;
-  const ak=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-CBC',false,['decrypt']);
-  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-CBC',iv},ak,ct));
+(()=>{
+const D={"v": "05396d74a8", "f": "d.05396d74a8-7341bf.bin", "salt": "tt06fWVGIgkdAxlU9gVJQQ==", "it": 1000000, "w": ["chIxZmOwcj/egpMKNhSN1p2Tj2Ty1/sEITBFlr9e41tab0n2prc+G2s+WYHhNv9Jxen3lX9Mp2nQl1KSAzlwziBUjReihJ+mhrDusW8ZVcequgwvxvMZPeasDL95NStHbuO6tmPA6wYQKDgv5tfx6yo5ys5PwVGPunK3SuNw4/I="], "six": false}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+/* 金鑰存 IndexedDB，設成不可匯出，頁面程式也讀不到內容 */
+const db=()=>new Promise((r,j)=>{const q=indexedDB.open('trip',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error);});
+const kv=async(m,fn)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('k',m),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();r(q.result);};t.onerror=()=>{d.close();j(t.error);};});};
+const forget=async()=>{sessionStorage.removeItem('trip-on');try{await kv('readwrite',s=>s.delete('kek'));}catch(e){}};
+const keys=async raw=>({a:await S.importKey('raw',raw.slice(0,32),'AES-CBC',false,['decrypt']),h:await S.importKey('raw',raw.slice(32,64),{name:'HMAC',hash:'SHA-256'},false,['verify'])});
+async function open_(k,x){   // x＝tag(32)＋iv(16)＋密文；驗證不過回 null
+  if(!await S.verify('HMAC',k.h,x.slice(0,32),x.slice(32)))return null;
+  return new Uint8Array(await S.decrypt({name:'AES-CBC',iv:x.slice(32,48)},k.a,x.slice(48)));}
+async function derive(pw){const k=await S.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveBits']);
+  return keys(new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b(D.salt),iterations:D.it},k,512)));}
+async function master(kek){for(const w of D.w){const m=await open_(kek,b(w));if(m)return keys(m);}return null;}
+const body=fetch(D.f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}); body.catch(()=>{});
+async function start(mk){
+  let x; try{x=new Uint8Array(await body);}catch(e){throw new Error('內容下載失敗，請重新整理');}
+  const z=await open_(mk,x); if(!z)throw new Error('內容版本不符，請重新整理');
+  const j=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const st=document.createElement('style');st.textContent=j.css;document.head.append(st);
+  $('lk').remove();
+  window.TP={data:j.data,trips:j.trips,config:j.config,version:D.v,lock:async()=>{await forget();location.reload();}};
+  const s=document.createElement('script');s.textContent=j.js;document.body.append(s);
 }
-async function open_(bits){
-  const raw=await aesHmac(bits,b(D.iv),b(D.ct),b(D.tag)); if(!raw) return false;
-  const html=new TextDecoder().decode(raw);
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  document.replaceChild(document.adoptNode(doc.documentElement), document.documentElement);
-  for(const old of [...document.querySelectorAll('script')]){ const s=document.createElement('script'); s.textContent=old.textContent; old.replaceWith(s); }
-  if(location.hash){ const t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
-  return true;
+const show=t=>{$('lk').hidden=false;$('m').textContent=t||'';$('p').focus();};
+(async()=>{
+  try{
+    const r=await kv('readonly',s=>s.get('kek'));
+    if(r&&(r.keep||sessionStorage.getItem('trip-on'))){const mk=await master(r.k);if(mk){await start(mk);return;}}
+    if(r)await forget();
+  }catch(e){if(e.message&&$('lk')){show(e.message);return;}}
+  show();
+})();
+let busy=false;
+async function go(){
+  if(busy||!$('p').value)return;busy=true;$('b').disabled=true;$('m').textContent='';$('b').textContent='驗證中';
+  let err='密碼錯誤';
+  try{const k=await derive($('p').value),mk=await master(k);
+    if(mk){const keep=$('rm').checked;sessionStorage.setItem('trip-on','1');try{await kv('readwrite',s=>s.put({k,keep},'kek'));}catch(e){}
+      await start(mk);return;}
+  }catch(e){err=e.message||'無法解鎖';}
+  busy=false;$('b').disabled=false;$('b').textContent='進入';$('p').value='';show(err);
 }
-async function derive(pw){
-  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
-  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b(D.salt),iterations:D.it},k,512));
-}
-(async()=>{ const s=sessionStorage.getItem(K); if(s && await open_(b(s))) return; sessionStorage.removeItem(K); })();
-async function unlock(pw){   // 用密碼導出的金鑰逐一試每份包起來的主金鑰
-  const kb=await derive(pw);
-  for(const w of D.w){ const mk=await aesHmac(kb,b(w.iv),b(w.ct),b(w.tag)); if(mk) return mk; }
-  return null;
-}
-const P=document.getElementById('p'), M=document.getElementById('m'); let busy=false;
-async function tryPw(){
-  if(busy) return; busy=true; M.style.color='#9fb3c8'; M.textContent='解鎖中…';
-  const mk=await unlock(P.value);
-  if(mk){ sessionStorage.setItem(K,btoa(String.fromCharCode(...mk))); if(await open_(mk)) return; }
-  sessionStorage.removeItem(K); M.style.color=''; M.textContent='密碼錯誤'; P.value=''; P.focus(); busy=false;
-}
-P.oninput=()=>{ P.value=P.value.replace(/\D/g,'').slice(0,6); if(P.value.length===6) tryPw(); else if(!busy) M.textContent=''; };
-document.getElementById('f').onsubmit=e=>{ e.preventDefault(); if(P.value.length===6) tryPw(); };
+$('f').onsubmit=e=>{e.preventDefault();go();};
+if(D.six)$('p').addEventListener('input',()=>{if(/^\d{6}$/.test($('p').value))go();});
+})();
 </script></body></html>
