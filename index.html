@@ -21,7 +21,7 @@ body{margin:0;background:#16131f;color:#f1edf7;font:16px/1.5 -apple-system,Blink
 <div id="app"></div>
 <script>
 (()=>{
-const D={"v": "3e0b0d545a", "f": "d.3e0b0d545a-612bb3.bin", "open": true}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const D={"v": "704cb80f31", "f": "d.704cb80f31-afc4f3.bin", "open": true}, S=crypto.subtle, $=i=>document.getElementById(i), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 /* 金鑰存 IndexedDB，設成不可匯出，頁面程式也讀不到內容 */
 const db=()=>new Promise((r,j)=>{const q=indexedDB.open('trip',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error);});
 const kv=async(m,fn)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('k',m),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();r(q.result);};t.onerror=()=>{d.close();j(t.error);};});};
